@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>inoha株式会社</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black: #111111;
+      --dark: #333333;
+      --mid: #666666;
+      --light: #999999;
+      --border: #e0e0e0;
+      --bg-soft: #f7f7f7;
+      --white: #ffffff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Meiryo', 'メイリオ', sans-serif;
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      height: 44px;
+      width: auto;
+    }
+
+    nav {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    nav a {
+      font-family: 'Meiryo', 'メイリオ', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--black);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--black);
+      transition: 0.3s;
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 48px 80px;
+      background: url('image/haikei.png') center center / cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Meiryo', 'メイリオ', sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: none;
+      color: var(--light);
+      margin-bottom: 16px;
+    }
+
+    .hero-tagline {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(32px, 5vw, 64px);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--black);
+      margin-bottom: 32px;
+    }
+
+    .hero-tagline em {
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .hero-sub {
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--mid);
+      max-width: 800px;
+      margin: 0 auto 56px;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: none;
+      border: 1px solid var(--black);
+      padding: 14px 40px;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .btn-outline:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    /* ===== SECTION COMMON ===== */
+    section {
+      padding: 120px 48px;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Meiryo', 'メイリオ', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: clamp(24px, 3vw, 40px);
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      margin-bottom: 64px;
+    }
+
+    /* ===== SERVICES ===== */
+    #services {
+      background: var(--bg-soft);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 56px 40px;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 32px;
+    }
+
+    .card-number {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: var(--light);
+      margin-bottom: 32px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--black);
+      margin-bottom: 20px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--mid);
+      line-height: 1.9;
+    }
+
+    /* ===== ABOUT ===== */
+    #about {
+      background: var(--white);
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .about-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+
+    .about-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-table tr:first-child {
+      border-top: 1px solid var(--border);
+    }
+
+    .about-table th {
+      width: 200px;
+      padding: 28px 0;
+      font-weight: 400;
+      color: var(--light);
+      text-align: left;
+      vertical-align: top;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+    }
+
+    .about-table td {
+      padding: 28px 0;
+      color: var(--dark);
+      font-weight: 300;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--black);
+      padding: 64px 48px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      height: 28px;
+      width: auto;
+      filter: invert(1);
+      opacity: 0.85;
+    }
+
+    .footer-copy {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: #666;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== SCROLL ANIMATION ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ===== CONTACT FORM ===== */
+    #contact {
+      background: var(--bg-soft);
+    }
+
+    .contact-form {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 32px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .required {
+      color: var(--black);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 0;
+      background: var(--white);
+      padding: 14px 16px;
+      font-family: 'Meiryo', 'メイリオ', sans-serif;
+      font-size: 15px;
+      color: var(--black);
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--black);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+    }
+
+    .form-submit {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .btn-submit {
+      font-family: 'Meiryo', 'メイリオ', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      background: var(--black);
+      border: 1px solid var(--black);
+      padding: 16px 64px;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .btn-submit:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .form-result {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 14px;
+      color: var(--mid);
+    }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--border);
+      margin: 0 auto 16px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .cards {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .header-inner {
+        padding: 0 24px;
+      }
+
+      nav {
+        display: flex;
+        flex-direction: row;
+        gap: 24px;
+        position: static;
+        background: none;
+        border-bottom: none;
+        padding: 0;
+      }
+
+      nav a {
+        padding: 0;
+        display: inline;
+        color: var(--black);
+      }
+
+      .hamburger {
+        display: none;
+      }
+
+      section {
+        padding: 80px 24px;
+      }
+
+      #hero {
+        padding: 120px 24px 80px;
+      }
+
+      .about-table th {
+        width: 120px;
+        font-size: 12px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 24px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <img src="image/logo.png" alt="inoha株式会社" class="logo">
+      <nav id="nav">
+        <a href="#services">事業内容</a>
+        <a href="#about">会社概要</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
+      <button class="hamburger" aria-label="メニュー" onclick="toggleNav()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal">inoha株式会社</p>
+      <div class="divider reveal reveal-delay-1"></div>
+      <h1 class="hero-tagline reveal reveal-delay-1">
+        Intelligence in<br><em>Harmony</em> with Humanity
+      </h1>
+      <p class="hero-sub reveal reveal-delay-2">
+        テクノロジーと人間の知性が調和する未来へ。<br>
+        AIとデジタルの力で、社会と企業の変革を共に推進します。
+      </p>
+      <a href="#services" class="btn-outline reveal reveal-delay-3">Our Services</a>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-inner">
+      <p class="section-label reveal">Services</p>
+      <h2 class="section-title reveal">事業内容</h2>
+      <div class="cards">
+        <div class="card reveal reveal-delay-1">
+          <img src="image/01.png" alt="DX・AI導入コンサルティング" class="card-img">
+          <h3 class="card-title">DX・AI導入コンサルティング</h3>
+          <p class="card-desc">企業のデジタルトランスフォーメーションとAI活用を戦略的に支援。現状分析から実装・定着まで、一貫したコンサルティングを提供します。</p>
+        </div>
+        <div class="card reveal reveal-delay-2">
+          <img src="image/02.png" alt="システムエンジニアリングサービス" class="card-img">
+          <h3 class="card-title">システムエンジニアリングサービス</h3>
+          <p class="card-desc">高品質なシステム設計・開発・運用保守を担います。お客様のビジネス要件に応じた最適なソリューションをエンジニアが丁寧に実現します。</p>
+        </div>
+        <div class="card reveal reveal-delay-3">
+          <img src="image/03r1.png" alt="次世代デジタルプラットフォーム研究・開発" class="card-img">
+          <h3 class="card-title">次世代デジタルプラットフォーム研究・開発</h3>
+          <p class="card-desc">未来の社会インフラを支えるデジタルプラットフォームの研究開発に取り組み、イノベーションの創出を推進します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <p class="section-label reveal">Company</p>
+      <h2 class="section-title reveal">会社概要</h2>
+      <div class="about-layout">
+        <table class="about-table reveal">
+          <tr>
+            <th>会社名</th>
+            <td>inoha株式会社</td>
+          </tr>
+          <tr>
+            <th>英語表記</th>
+            <td>inoha Inc.</td>
+          </tr>
+          <tr>
+            <th>設立</th>
+            <td>2026年</td>
+          </tr>
+          <tr>
+            <th>事業内容</th>
+            <td>DX・AI導入コンサルティング／システムエンジニアリングサービス／次世代デジタルプラットフォーム研究・開発</td>
+          </tr>
+        </table>
+        <div class="about-image reveal">
+          <img src="image/company.png" alt="Company">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <p class="section-label reveal">Contact</p>
+      <h2 class="section-title reveal">お問い合わせ</h2>
+      <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="name">お名前 <span class="required">*</span></label>
+          <input type="text" id="name" name="name" placeholder="山田 太郎" required>
+        </div>
+        <div class="form-group">
+          <label for="company">会社名</label>
+          <input type="text" id="company" name="company" placeholder="〇〇株式会社">
+        </div>
+        <div class="form-group">
+          <label for="email">メールアドレス <span class="required">*</span></label>
+          <input type="email" id="email" name="email" placeholder="example@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="subject">件名 <span class="required">*</span></label>
+          <select id="subject" name="subject" required>
+            <option value="" disabled selected>お問い合わせ内容を選択してください</option>
+            <option value="dx">DX・AI導入コンサルティングについて</option>
+            <option value="se">システムエンジニアリングサービスについて</option>
+            <option value="platform">次世代デジタルプラットフォームについて</option>
+            <option value="other">その他</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">お問い合わせ内容 <span class="required">*</span></label>
+          <textarea id="message" name="message" rows="6" placeholder="お気軽にお問い合わせください。" required></textarea>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn-submit">送信する</button>
+        </div>
+        <p id="form-message" class="form-result"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <img src="image/logo.png" alt="inoha株式会社" class="footer-logo">
+      <p class="footer-copy">&copy; 2024 inoha Inc. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Nav toggle
+    function toggleNav() {
+      document.getElementById('nav').classList.toggle('open');
+    }
+
+    // Close nav on link click
+    document.querySelectorAll('nav a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.getElementById('nav').classList.remove('open');
+      });
+    });
+
+    // Contact form
+    function handleSubmit(e) {
+      e.preventDefault();
+      const msg = document.getElementById('form-message');
+      msg.textContent = 'お問い合わせを受け付けました。担当者よりご連絡いたします。';
+      e.target.reset();
+    }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
